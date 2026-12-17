@@ -1,6 +1,6 @@
 <title>Ernesto Dela Cruz</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Personal portfolio website for Ernesto Daniel Dela Cruz, who builds digital products (websites, CRM and workflow automation) and runs social media marketing with video and graphics, from Laguna, Philippines. Shows a portrait, an about section, selected poster and logo work, a swipeable phone-frame video player with vertical short clips, a pick-a-project quiz that pre-fills a message, an interactive mascot, a list of video projects, work experience, skills and contact details. Bold black, cream and orange design with oversized type, similar to a designer portfolio template.">
+<meta name="claude:search" content="Personal portfolio website for Ernesto Daniel Dela Cruz, who builds digital products (websites, CRM and workflow automation) and runs social media marketing with video and graphics, from Laguna, Philippines. Shows a portrait, an about section, selected poster and logo work, a swipeable phone-frame video player with vertical short clips, a pick-a-project quiz that pre-fills a message, an interactive mascot, an Operations Director tab with five workflow diagrams (dispatch, delivery, supply chain, chain of custody, team structure), a list of video projects, work experience, skills and contact details. Bold black, cream and orange design with oversized type, similar to a designer portfolio template.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -271,19 +271,87 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
 @media(hover:none){.mhide{opacity:.85}}
 .mshow{position:fixed;z-index:50;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--accent);color:#161513;border:0;border-radius:99px;padding:.6rem 1rem;font:600 .85rem var(--body);cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.45)}
 @media(prefers-reduced-motion:reduce){.mascot *{animation:none!important}}
+
+/* tabs */
+.tabs{display:flex;justify-content:center;padding-block:.2rem 1.4rem}
+.tablist{display:inline-flex;gap:.3rem;padding:.3rem;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.tab{font:600 .9rem var(--body);color:var(--ink);background:transparent;border:0;border-radius:999px;padding:.65rem 1.3rem;cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--accent)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.tab[aria-selected="true"]:hover{color:var(--paper)}
+@media(max-width:480px){.tab{padding:.6rem .85rem;font-size:.8rem}}
+
+/* operations view */
+.ops-hero{padding-block:clamp(1.5rem,4vw,3rem) clamp(3rem,7vw,5.5rem)}
+.quote{margin:1.2rem 0 2rem;font-family:var(--display);font-stretch:108%;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.02em;font-size:clamp(2.1rem,5.8vw,5.2rem)}
+.quote .a,.quote .b,.quote .c{display:block}
+.quote .b{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.quote .c{margin-top:1.6rem;max-width:30em;text-transform:none;font-family:var(--body);font-stretch:100%;font-weight:600;letter-spacing:0;line-height:1.25;font-size:clamp(1.25rem,2.8vw,2.1rem)}
+.quote .c em{font-style:normal;color:var(--accent)}
+.kfacts{list-style:none;margin:3rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1.25rem}
+.kfacts li{border-top:2px solid var(--ink);padding-top:.9rem}
+.kfacts b{display:block;font-family:var(--display);font-stretch:112%;font-weight:900;font-size:clamp(2.6rem,6vw,3.6rem);line-height:1}
+.kfacts span{display:block;margin-top:.4rem;color:var(--muted);font-size:.95rem}
+.rolegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);margin-top:2.5rem}
+.orgline{font-family:var(--mono);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:1rem 0 0}
+.resp{list-style:none;margin:1rem 0 0;padding:0}
+.resp li{padding:1rem 0;border-bottom:1px solid var(--band-line);display:flex;gap:1rem}
+.resp li::before{content:"";flex:none;width:.6rem;height:.6rem;border-radius:2px;background:var(--accent);margin-top:.55rem}
+.crew{display:grid;gap:.9rem;margin-top:1rem}
+.crew div{border:1px solid var(--band-line);border-radius:.9rem;padding:1.1rem 1.2rem}
+.crew h3{margin:0 0 .3rem;font-family:var(--display);font-stretch:106%;font-weight:800;font-size:1.2rem}
+.crew p{margin:0;color:var(--band-muted);font-size:.95rem}
+.crew .more{border-style:dashed;color:var(--band-muted);font-size:.95rem}
+@media(max-width:800px){.rolegrid{grid-template-columns:1fr}}
+.wf{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,3rem);align-items:start;padding-block:2.5rem;border-top:1px solid var(--ink)}
+.wf:last-child{border-bottom:1px solid var(--ink)}
+.wf h3{font-family:var(--display);font-stretch:108%;font-weight:900;text-transform:uppercase;font-size:clamp(1.6rem,3.4vw,2.6rem);line-height:.98;margin:.8rem 0 1rem}
+.wf p{color:var(--muted);margin:0 0 1.4rem;max-width:30rem}
+.wfimg{position:relative;display:block;width:100%;max-height:540px;overflow:hidden;border:1px solid var(--line);border-radius:1rem;padding:0;background:#EFE9E3;cursor:zoom-in}
+.wfimg img{display:block;width:100%;height:auto}
+.wfimg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(to bottom,rgba(239,233,227,0),#EFE9E3);pointer-events:none}
+.wfimg .zoom{position:absolute;z-index:2;left:50%;bottom:1rem;transform:translateX(-50%);background:#161513;color:#F3EEE8;font:600 .85rem var(--body);padding:.6rem 1.1rem;border-radius:99px;white-space:nowrap}
+.wfimg:hover .zoom{background:var(--accent);color:#161513}
+@media(max-width:860px){.wf{grid-template-columns:1fr}.wfimg{max-height:420px}}
+.rules{background:var(--accent);color:#161513}
+.rules .label{color:#3b2a10}
+.rulegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1.25rem;margin-top:2.5rem}
+.orule{background:#161513;color:#F3EEE8;border-radius:1.1rem;padding:1.6rem;display:flex;flex-direction:column;gap:.8rem}
+.orule h3{margin:0;font-family:var(--display);font-stretch:108%;font-weight:800;font-size:clamp(1.3rem,2.6vw,1.75rem);line-height:1.1}
+.orule p{margin:0;color:#c9c1b6;font-size:.98rem}
+.orule .k{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#FF8A00}
+
+/* viewer */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,10,9,.94);display:flex;flex-direction:column;gap:.6rem;padding:calc(12px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.lbbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:#F3EEE8}
+.lbcap{margin:0;font:500 .8rem var(--mono);letter-spacing:.08em;text-transform:uppercase;min-width:0}
+.lbx{flex:none;font:600 .85rem var(--body);background:var(--accent);color:#161513;border:0;border-radius:99px;padding:.55rem 1.1rem;cursor:pointer}
+.lbs{flex:1;min-height:0;overflow:auto;border-radius:.8rem;background:#EFE9E3;-webkit-overflow-scrolling:touch}
+.lbs:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lbs img{display:block;width:max(100%,1100px);max-width:none;height:auto}
+.lbhint{margin:0;color:#a8a199;font-size:.8rem;text-align:center}
 </style>
 
 <header>
   <div class="wrap">
     <a class="brand" href="#top"><div class="mark">ED</div><span>Ernesto Dela Cruz</span></a>
-    <nav aria-label="Sections">
+    <nav aria-label="Sections" id="nav-creative">
       <a href="#about">About</a><a href="#focus">Focus</a><a href="#work">Work</a><a href="#shorts">Shorts</a><a href="#films">Videos</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    </nav>
+    <nav aria-label="Operations sections" id="nav-ops" hidden>
+      <a href="#operations">Overview</a><a href="#ops-role">Role</a><a href="#ops-flows">Workflows</a><a href="#ops-rules">Rules</a><a href="#contact">Contact</a>
     </nav>
     <a class="btn" href="https://drive.google.com/file/d/19kg9oDy_iHEAgvj6R_mq7XZn-D6iUeQq/view" target="_blank" rel="noopener">Download CV</a>
   </div>
 </header>
 
+<div class="tabs"><div class="tablist" role="tablist" aria-label="Portfolio view">
+  <button class="tab" role="tab" id="tab-creative" data-view="creative" aria-selected="true" aria-controls="view-creative" type="button">Product and Marketing</button>
+  <button class="tab" role="tab" id="tab-ops" data-view="ops" aria-selected="false" aria-controls="view-ops" tabindex="-1" type="button">Operations Director</button>
+</div></div>
+
 <main id="top">
+<div id="view-creative" role="tabpanel" aria-labelledby="tab-creative">
 <div class="hero">
   <div class="wrap">
     <div>
@@ -503,6 +571,98 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
   </div>
 </section>
 
+</div>
+
+<div id="view-ops" role="tabpanel" aria-labelledby="tab-ops" hidden>
+<div class="ops-hero" id="operations">
+  <div class="wrap">
+    <p class="label">Ernesto Daniel Dela Cruz · Operations Director and General Manager</p>
+    <h1 class="quote"><span class="a">Systems create consistency.</span> <span class="b">Workflows drive efficiency.</span> <span class="c">Together, they turn business potential into <em>sustainable performance.</em></span></h1>
+    <div class="cta">
+      <a class="btn alt" href="#ops-flows">See the workflows</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+    <ul class="kfacts">
+      <li><b>11</b><span>phases in the standard dispatch workflow</span></li>
+      <li><b>10</b><span>steps in the delivery and document flow</span></li>
+      <li><b>9</b><span>steps from customer order to counted produce</span></li>
+      <li><b>2</b><span>signed sheets that track every trip from supplier to stall</span></li>
+    </ul>
+  </div>
+</div>
+
+<section id="ops-role" class="band">
+  <div class="wrap">
+    <p class="label">The role</p>
+    <h2 class="h2">Operations Director<br>and General Manager</h2>
+    <p class="orgline">VEX Prime Logistics (VEXP)</p>
+    <div class="rolegrid">
+      <div>
+        <p class="label">What I own</p>
+        <ul class="resp">
+          <li>Overall business operations</li>
+          <li>Client relationships and strategic partnerships</li>
+          <li>Load allocation and operational decisions</li>
+          <li>Service quality and company growth</li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">The team that runs it</p>
+        <div class="crew">
+          <div><h3>Dispatch Coordinator</h3><p>Processes bookings, assigns units and sends instructions to drivers and unit owners.</p></div>
+          <div><h3>Monitoring Officer</h3><p>Tracks active shipments in real time, updates clients and handles incident reports.</p></div>
+          <div><h3>Finance and Billing Officer</h3><p>Handles invoicing, collections, owner settlements and payment schedules.</p></div>
+          <div class="more">On the produce side: 9–10 operations staff, plus a 5-person management team.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ops-flows">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="label">Workflows I built</p><h2 class="h2">Five systems,<br>one page each</h2></div>
+      <p>Each diagram shows who does what, in what order, and where the checks are. Tap one to see it full size. Names are replaced by role titles.</p>
+    </div>
+    <div class="wfs">
+      <article class="wf">
+        <div><span class="chip">Dispatch</span><h3>Dispatch workflow</h3><p>The standard operating workflow for every trip: 11 phases from the client booking to the owner settlement. Each phase has one accountable role and clear status points: picked up, in transit, delivered.</p><button class="btn alt" type="button" data-full="wf-dispatch.webp" data-alt="Diagram of the 11-phase dispatch workflow, grouped into book and allocate, move the cargo, prove it and get paid, and bill, settle and review." data-cap="Dispatch workflow">View full workflow</button></div>
+        <button class="wfimg" type="button" data-full="wf-dispatch.webp" data-alt="Diagram of the 11-phase dispatch workflow, grouped into book and allocate, move the cargo, prove it and get paid, and bill, settle and review." data-cap="Dispatch workflow" aria-label="Open the full diagram: Dispatch workflow"><img src="wf-dispatch.webp" alt="Preview of the dispatch workflow diagram" width="2400" height="4890" loading="lazy"><span class="zoom">Open full diagram</span></button>
+      </article>
+      <article class="wf">
+        <div><span class="chip">Delivery</span><h3>Delivery operations flow</h3><p>A 10-step standard for drivers, helpers and unit owners: pre-trip requirements, document signing, proof-of-delivery checks and Viber submission, all built around one golden rule.</p><button class="btn alt" type="button" data-full="wf-delivery.webp" data-alt="Diagram of the 10-step delivery operations flow with pre-trip requirements, document checks, billing gates and the golden rule." data-cap="Delivery operations flow">View full workflow</button></div>
+        <button class="wfimg" type="button" data-full="wf-delivery.webp" data-alt="Diagram of the 10-step delivery operations flow with pre-trip requirements, document checks, billing gates and the golden rule." data-cap="Delivery operations flow" aria-label="Open the full diagram: Delivery operations flow"><img src="wf-delivery.webp" alt="Preview of the delivery operations flow diagram" width="2400" height="4224" loading="lazy"><span class="zoom">Open full diagram</span></button>
+      </article>
+      <article class="wf">
+        <div><span class="chip">Supply chain</span><h3>Order to arrival</h3><p>How a customer's order sheet becomes counted produce at the receiving site: purchase order with a buffer, crew scheduling, supplier loading, a trip log, and a double count that shows where shortages start.</p><button class="btn alt" type="button" data-full="wf-supply.webp" data-alt="Diagram of the 9-step order-to-arrival supply flow, with the crew and the reason for counting twice." data-cap="Order to arrival supply flow">View full workflow</button></div>
+        <button class="wfimg" type="button" data-full="wf-supply.webp" data-alt="Diagram of the 9-step order-to-arrival supply flow, with the crew and the reason for counting twice." data-cap="Order to arrival supply flow" aria-label="Open the full diagram: Order to arrival"><img src="wf-supply.webp" alt="Preview of the order-to-arrival supply flow diagram" width="2400" height="5438" loading="lazy"><span class="zoom">Open full diagram</span></button>
+      </article>
+      <article class="wf">
+        <div><span class="chip">Controls</span><h3>Chain of custody</h3><p>A two-sheet control system. Every handoff is counted first and signed by both sides, differences are written down, and Finance approves payment only after Monitoring has reviewed the trip.</p><button class="btn alt" type="button" data-full="wf-custody.webp" data-alt="Diagram of the chain of custody: supplier to helper to checker, with the pickup receipt and stall delivery receipt sheets and the review and approval steps." data-cap="Chain of custody receipts">View full workflow</button></div>
+        <button class="wfimg" type="button" data-full="wf-custody.webp" data-alt="Diagram of the chain of custody: supplier to helper to checker, with the pickup receipt and stall delivery receipt sheets and the review and approval steps." data-cap="Chain of custody receipts" aria-label="Open the full diagram: Chain of custody"><img src="wf-custody.webp" alt="Preview of the chain of custody diagram" width="2400" height="3442" loading="lazy"><span class="zoom">Open full diagram</span></button>
+      </article>
+      <article class="wf">
+        <div><span class="chip">People</span><h3>WIRED VA team structure</h3><p>One leader, four departments and two engagement flows, one for government units and one for external clients, tracked with daily, weekly and monthly KPI reviews.</p><button class="btn alt" type="button" data-full="wf-structure.webp" data-alt="Diagram of the WIRED VA team structure with a team leader, four departments, two engagement flows and a daily, weekly and monthly monitoring system." data-cap="WIRED VA team structure">View full workflow</button></div>
+        <button class="wfimg" type="button" data-full="wf-structure.webp" data-alt="Diagram of the WIRED VA team structure with a team leader, four departments, two engagement flows and a daily, weekly and monthly monitoring system." data-cap="WIRED VA team structure" aria-label="Open the full diagram: WIRED VA team structure"><img src="wf-structure.webp" alt="Preview of the WIRED VA team structure diagram" width="2400" height="3862" loading="lazy"><span class="zoom">Open full diagram</span></button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="ops-rules" class="rules">
+  <div class="wrap">
+    <p class="label">How I run it</p>
+    <h2 class="h2">Rules the<br>operation runs on</h2>
+    <div class="rulegrid">
+      <div class="orule"><span class="k">Rule 1</span><h3>Count first, sign after.</h3><p>Giver and receiver both sign every handoff. Mistakes are corrected with one line and initials.</p></div>
+      <div class="orule"><span class="k">Rule 2</span><h3>Record differences. Never hide them.</h3><p>Shortages and variances are written down and initialled by both sides, so the cause can be traced to the supplier, the road or the receiving site.</p></div>
+      <div class="orule"><span class="k">The golden rule</span><h3>No signature, no stamp, no POD, no Viber submission = incomplete delivery.</h3><p>Payment is released only after the client has paid and the documents are complete.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
 <section id="contact" class="band contact" style="border-top:1px solid var(--band-line)">
   <div class="wrap">
     <p class="label">Contact</p>
@@ -514,7 +674,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
     </div>
     <div class="compose" id="compose">
       <label class="label" for="msg">Your message</label>
-      <textarea id="msg" rows="8" placeholder="Tell me about your project, or take the quiz above and I will fill this in for you."></textarea>
+      <textarea id="msg" rows="8" placeholder="Tell me about your project or the role you have in mind. On the Product and Marketing tab, the quiz can fill this in for you."></textarea>
       <div class="acts"><button class="btn alt" id="mcopy" type="button">Copy message</button><a class="mini" id="mmail" href="mailto:ernestovadelacruz@gmail.com">Open in mail app</a></div>
       <p class="note">Copy the message and send it to ernestovadelacruz@gmail.com. The mail app button may not work in every viewer.</p>
     </div>
@@ -524,6 +684,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
 
 <footer><div class="wrap"><span>© 2026 Ernesto Daniel Dela Cruz</span><a href="#top">Back to top ↑</a></div></footer>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Workflow diagram" hidden>
+  <div class="lbbar"><p class="lbcap" id="lbcap"></p><button class="lbx" id="lbx" type="button">Close</button></div>
+  <div class="lbs" id="lbs" tabindex="0"><img id="lbimg" alt=""></div>
+  <p class="lbhint">Scroll to read. Press Escape or Close to return.</p>
+</div>
 <div class="mascot" id="mascot">
   <div class="bubble" id="mbub" role="status" aria-live="polite" hidden></div>
   <div class="mbody" id="mbody" role="button" tabindex="0" aria-label="Clapper, the page mascot. Press Enter to poke it, or drag it around the page.">
@@ -741,6 +906,63 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
 })();
 </script>
 <script>
+/* tabs and diagram viewer */
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  var views={creative:document.getElementById('view-creative'),ops:document.getElementById('view-ops')};
+  var navs={creative:document.getElementById('nav-creative'),ops:document.getElementById('nav-ops')};
+  var CRE=['top','about','focus','work','shorts','quiz','films','experience'];
+  var cur='creative';
+  function wanted(){
+    var h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){h=location.hash.slice(1)}
+    if(!h)return null;
+    if(h==='operations'||h.indexOf('ops-')===0)return 'ops';
+    if(CRE.indexOf(h)>-1)return 'creative';
+    return null;
+  }
+  function setView(name){
+    cur=name;
+    Object.keys(views).forEach(function(k){views[k].hidden=k!==name;navs[k].hidden=k!==name});
+    tabs.forEach(function(t){var on=t.dataset.view===name;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1});
+  }
+  function sync(){
+    var w=wanted();if(w&&w!==cur)setView(w);
+    var h=location.hash.slice(1);
+    requestAnimationFrame(function(){
+      if(h==='operations'||h==='top'||!h){window.scrollTo(0,0);return}
+      var el=document.getElementById(h);if(el)el.scrollIntoView();
+    });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){var h=t.dataset.view==='ops'?'operations':'top';if(location.hash==='#'+h){setView(t.dataset.view);window.scrollTo(0,0)}else location.hash=h});
+    t.addEventListener('keydown',function(e){
+      var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;
+      e.preventDefault();var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();n.click();
+    });
+  });
+  window.addEventListener('hashchange',sync);
+  var w0=wanted();if(w0){setView(w0);sync()}
+
+  var lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbx=document.getElementById('lbx'),lbs=document.getElementById('lbs'),lbcap=document.getElementById('lbcap'),last=null;
+  function openLb(b){
+    last=document.activeElement;lbimg.alt=b.dataset.alt||'';lbimg.src=b.dataset.full;lbcap.textContent=b.dataset.cap||'';
+    lb.hidden=false;document.documentElement.style.overflow='hidden';lbs.scrollTop=0;lbs.scrollLeft=0;lbx.focus();
+  }
+  function closeLb(){
+    lb.hidden=true;lbimg.removeAttribute('src');document.documentElement.style.overflow='';
+    if(last&&last.focus)last.focus();
+  }
+  [].forEach.call(document.querySelectorAll('[data-full]'),function(b){b.addEventListener('click',function(){openLb(b)})});
+  lbx.addEventListener('click',closeLb);
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
+  document.addEventListener('keydown',function(e){
+    if(lb.hidden)return;
+    if(e.key==='Escape'){closeLb();return}
+    if(e.key==='Tab'){e.preventDefault();(document.activeElement===lbx?lbs:lbx).focus()}
+  });
+})();
+</script>
+<script>
 /* Clapper the mascot */
 (function(){
   var root=document.getElementById('mascot'), body=document.getElementById('mbody'), bub=document.getElementById('mbub');
@@ -833,7 +1055,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
     place();
   });
 
-  var lines={about:'That is the boss. Say hi!',focus:'Build it, then market it.',work:'Ooh, pretty posters.',shorts:'Showtime! Swipe up on the phone.',quiz:'Not sure what you need? Take the quiz.',films:'Grab some popcorn.',experience:'Years of hard work, right here.',contact:'Say hi! I will clap if you do.'};
+  var lines={about:'That is the boss. Say hi!',focus:'Build it, then market it.',work:'Ooh, pretty posters.',shorts:'Showtime! Swipe up on the phone.',quiz:'Not sure what you need? Take the quiz.',films:'Grab some popcorn.',experience:'Years of hard work, right here.',contact:'Say hi! I will clap if you do.','ops-role':'The boss behind the trucks.','ops-flows':'Five workflows, all built by Ernesto. Tap one to zoom.','ops-rules':'Count first, sign after. I like these rules.'};
   var seen={};
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(en){
